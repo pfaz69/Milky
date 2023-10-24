@@ -1,3 +1,12 @@
+"""
+This Python file contains code to calculate the factorial of a number.
+
+Author: Paolo Fazzini
+Date: 2023-10-24
+
+This code is released under the MIT license.
+"""
+
 #----------------------------------Import modules------------------------------
 import numpy as np
 import pandas as pd
