@@ -1,7 +1,7 @@
 
 
 """
-This Python file contains code to calculate the factorial of a number.
+This Python file contains code to calculate a data interpolator.
 
 Author: Paolo Fazzini
 Date: 2023-10-24

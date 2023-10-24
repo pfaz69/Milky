@@ -1,5 +1,5 @@
 """
-This Python file contains code to calculate the factorial of a number.
+This Python file contains code to calculate the GMM and show a GUI with result plot
 
 Author: Paolo Fazzini
 Date: 2023-10-24
