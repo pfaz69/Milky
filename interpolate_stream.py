@@ -73,7 +73,7 @@ def generate_spiral_6Ddata1(n_points = 1000, n_turns = 1.5):
     return spiral_6D
 
 
-use_real_data = False
+use_real_data = True
 
 if use_real_data:
     # Real Data
@@ -168,6 +168,7 @@ sorted_indices = np.argsort(np.squeeze(encoded_data1))
 #sorted_indices = np.argsort(data1[:, 2]) # This kind of works with Salvatore's data, but it's coincidental
 
 data1 = data1[sorted_indices]
+t_data1 = t_data1[sorted_indices]
 
 
 
