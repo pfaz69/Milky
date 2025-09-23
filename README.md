@@ -7,4 +7,4 @@ interpolate5D_GMM_sliders_3.py: This program interpolates Palomar data using GMM
 
 interpolate_stream.py: This program passes the Palomar data through the previously mentioned autoencoder, then sorts the data points based on their encoding value in the 1D latent space. This ordering enables the use of a polyline made of splines to interpolate the data in 5D. The program displays the interpolation results using both the original data and the data that has undergone encoding and decoding.
 
-visualize_6.py: Similar to the previous program, but here the sorting principle is the first coordinate, PMDEC. (@Marco — I believe this is an earlier version of the program above, and as we discussed, we concluded that the good ordering observed using PMDEC was coincidental, which is why we ultimately chose the curved coordinate from the 1D latent space.)
+visualize_6.py: Similar to the previous program, but here the sorting principle is the first coordinate, PMDEC.
