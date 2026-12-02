@@ -64,6 +64,8 @@ git status
 echo
 echo "Next:"
 echo "  1) Add stream-orbit data paths required by open_data.py"
-echo "  2) git add open_data.py *.py experiments/ .gitignore docs/"
+echo "  2) git add open_data.py autoencoder_3b.py interpolate5D_GMM_sliders_3.py \\"
+echo "       interpolate_stream.py visualize_6.py .gitignore experiments/"
+echo "     # add data/ only AFTER mkdir/cp — omit if folder does not exist"
 echo "  3) git commit -m 'sync: local canonical Pal5 scripts and open_data'"
 echo "  4) git push -u origin sync/galaxy-curated-2026"

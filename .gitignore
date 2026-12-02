@@ -26,3 +26,6 @@ out_visualize_segments_streams/
 # IDE
 .idea/
 .vscode/
+
+# Local audit reports (do not commit)
+local_github_audit.txt
