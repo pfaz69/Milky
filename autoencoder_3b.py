@@ -67,178 +67,181 @@ def build_autoencoder(input_dim, encoding_dim):
 
 #encoding_dim =  [10, 3, 3, 2, 2, 1]
 encoding_dim =  [10, 10, 4, 3, 2, 1]
-output_dir = "AE_results/n_" + str(encoding_dim) + "_units"
-os.makedirs(output_dir, exist_ok=True)
+
+if __name__ == "__main__":
+
+    output_dir = "AE_results/n_" + str(encoding_dim) + "_units"
+    os.makedirs(output_dir, exist_ok=True)
 
 
-# Use Real Data
-sample = '2'
+    # Use Real Data
+    sample = '2'
 
-# Load the HDF5 file
-with h5py.File('PII/Pal5_err.h5', 'r') as h5_file_in:
-    # Extract the variables from the HDF5 file
-    EQ_r = h5_file_in[sample].get('equatorial')
-    RA_r = np.array(EQ_r.get('RA'))
-    DEC_r = np.array(EQ_r.get('DEC'))
-    D_r = np.array(EQ_r.get('D'))
-    PMRA_COSDEC_r = np.array(EQ_r.get('PMRA_COSDEC'))
-    PMDEC_r = np.array(EQ_r.get('PMDEC'))
-    RV_r = np.array(EQ_r.get('RV'))
-
-
-# Load the HDF5 file
-with h5py.File('PII/Pal5.h5', 'r') as h5_file_in:
-    # Extract the variables from the HDF5 file
-    EQ = h5_file_in.get('equatorial')
-    RA = np.array(EQ.get('RA'))
-    DEC = np.array(EQ.get('DEC'))
-    D = np.array(EQ.get('D'))
-    PMRA_COSDEC = np.array(EQ.get('PMRA_COSDEC'))
-    PMDEC = np.array(EQ.get('PMDEC'))
-    RV = np.array(EQ.get('RV'))
-
-# Simulated Data
-data1 = np.array([(a, b, c, d, e) for a, b, c, d, e in zip(RA, DEC, D, PMRA_COSDEC, PMDEC)])
-data1 = np.array(random.sample(list(data1), 1000))
-
-# Real Data
-#data2 = np.array([(a, b, c, d, e) for a, b, c, d, e in zip(RA_r, DEC_r, D_r, PMRA_COSDEC_r, PMDEC_r)])
-#data2 = np.array(random.sample(list(data2), 10000))
-data2, _ = make_blobs(n_samples=1000, n_features=5, centers=5, cluster_std=1.0, random_state=42)#cluster_std=3.2
-
-# Scale in [0, 1]
-data1 = (data1 - np.min(data1, axis=0)) / (np.max(data1, axis=0) - np.min(data1, axis=0))
-data2 = (data2 - np.min(data2, axis=0)) / (np.max(data2, axis=0) - np.min(data2, axis=0))
-
-# Build the autoencoder model
-input_data = Input(shape=(data1.shape[1],))
-autoencoder, encoder, decoder = build_autoencoder(data1.shape[1], encoding_dim)
-
-# Plot Model
-plot_model(autoencoder, to_file=output_dir + '/model_plot.png', show_shapes=True, show_layer_names=True)
-
-# Compile the autoencoder
-alpha = 0.5
-autoencoder.compile(optimizer='adam', loss='binary_crossentropy')
-
-# Fit to train set
-hist_auto = autoencoder.fit(data1, data1,
-                epochs=2500,
-                batch_size=256,
-                shuffle=True
-                )
-
-# Summarize history for loss
-plt.figure()
-plt.plot(hist_auto.history['loss'])
-plt.title('Autoencoder model loss')
-plt.ylabel('loss')
-plt.xlabel('epoch')
-plt.legend(['train', 'test'], loc='upper right')
-plt.savefig(f"{output_dir}/loss.png", bbox_inches='tight')
-#plt.show()
+    # Load the HDF5 file
+    with h5py.File('PII/Pal5_err.h5', 'r') as h5_file_in:
+        # Extract the variables from the HDF5 file
+        EQ_r = h5_file_in[sample].get('equatorial')
+        RA_r = np.array(EQ_r.get('RA'))
+        DEC_r = np.array(EQ_r.get('DEC'))
+        D_r = np.array(EQ_r.get('D'))
+        PMRA_COSDEC_r = np.array(EQ_r.get('PMRA_COSDEC'))
+        PMDEC_r = np.array(EQ_r.get('PMDEC'))
+        RV_r = np.array(EQ_r.get('RV'))
 
 
+    # Load the HDF5 file
+    with h5py.File('PII/Pal5.h5', 'r') as h5_file_in:
+        # Extract the variables from the HDF5 file
+        EQ = h5_file_in.get('equatorial')
+        RA = np.array(EQ.get('RA'))
+        DEC = np.array(EQ.get('DEC'))
+        D = np.array(EQ.get('D'))
+        PMRA_COSDEC = np.array(EQ.get('PMRA_COSDEC'))
+        PMDEC = np.array(EQ.get('PMDEC'))
+        RV = np.array(EQ.get('RV'))
 
-# Encode and decode our test set
-encoded_data1 = encoder.predict(data1)
-encoded_data2 = encoder.predict(data2)
+    # Simulated Data
+    data1 = np.array([(a, b, c, d, e) for a, b, c, d, e in zip(RA, DEC, D, PMRA_COSDEC, PMDEC)])
+    data1 = np.array(random.sample(list(data1), 1000))
 
-decoded_output = decoder.predict(encoded_data1)
-#decoded_output = autoencoder.predict(data1)
-# Scale back to the original size
-t_data1 = decoded_output * (np.max(data1, axis=0) - np.min(data1, axis=0)) + np.min(data1, axis=0)
+    # Real Data
+    #data2 = np.array([(a, b, c, d, e) for a, b, c, d, e in zip(RA_r, DEC_r, D_r, PMRA_COSDEC_r, PMDEC_r)])
+    #data2 = np.array(random.sample(list(data2), 10000))
+    data2, _ = make_blobs(n_samples=1000, n_features=5, centers=5, cluster_std=1.0, random_state=42)#cluster_std=3.2
 
-index = 0
-output_dir = "AE_results/n_" + str(encoding_dim) + "_units"
-os.makedirs(output_dir, exist_ok=True)
-name = "Original (top) and Reconstructed (Bottom) data"
-for j in range(5):
-    for k in range(j + 1, 5):
-        print("Generating plot " + str(index))
+    # Scale in [0, 1]
+    data1 = (data1 - np.min(data1, axis=0)) / (np.max(data1, axis=0) - np.min(data1, axis=0))
+    data2 = (data2 - np.min(data2, axis=0)) / (np.max(data2, axis=0) - np.min(data2, axis=0))
 
-        # Create subplots for visualizing clusters
-        fig, axes = plt.subplots(2, 1, figsize=(15, 8))
-        plt.subplots_adjust(hspace=0.5)
+    # Build the autoencoder model
+    input_data = Input(shape=(data1.shape[1],))
+    autoencoder, encoder, decoder = build_autoencoder(data1.shape[1], encoding_dim)
 
-        # Scatter plot of the data points with labels
-        axes[0].scatter(data1[:, j], data1[:, k], marker = '*', s=10)
-        axes[0].set_title(f"\nOriginal")
+    # Plot Model
+    plot_model(autoencoder, to_file=output_dir + '/model_plot.png', show_shapes=True, show_layer_names=True)
 
-        axes[1].scatter(t_data1[:, j], t_data1[:, k], s=10)
-        axes[1].set_title(f"\nReconstructed")
-        # Set the limits of axes[1] to match axes[0]
-        axes[1].set_xlim(axes[0].get_xlim())
-        axes[1].set_ylim(axes[0].get_ylim())
+    # Compile the autoencoder
+    alpha = 0.5
+    autoencoder.compile(optimizer='adam', loss='binary_crossentropy')
 
-        # Save the figure as an image
-        projection_name = f"projection_{j + 1}_vs_{k + 1}"
-        filename = f"{output_dir}/{projection_name}.png"
-        plt.tight_layout()
-        plt.xticks()  # Set x-axis ticks to match the n_components
-        plt.yticks()  # Set y-axis ticks as needed
-        plt.savefig(filename, bbox_inches='tight')
-        # Show plots
-        # plt.show()
-        plt.close()
+    # Fit to train set
+    hist_auto = autoencoder.fit(data1, data1,
+                    epochs=2500,
+                    batch_size=256,
+                    shuffle=True
+                    )
 
-        index += 1
-
-# Create an XY graph
-plt.figure(figsize=(10, 6))
-
-# Generate points along the X-axis for visualization
-x_points = np.linspace(np.min(encoded_data1), np.max(encoded_data1), 500)
-
-# Generate points along the X-axis for visualization
-x_points2 = np.linspace(np.min(encoded_data2), np.max(encoded_data2), 500)
+    # Summarize history for loss
+    plt.figure()
+    plt.plot(hist_auto.history['loss'])
+    plt.title('Autoencoder model loss')
+    plt.ylabel('loss')
+    plt.xlabel('epoch')
+    plt.legend(['train', 'test'], loc='upper right')
+    plt.savefig(f"{output_dir}/loss.png", bbox_inches='tight')
+    #plt.show()
 
 
-# Compute the histogram of the X points
-hist, bins = np.histogram(encoded_data1, bins=40, range=(x_points.min(), x_points.max()))
-hist2, bins2 = np.histogram(encoded_data2, bins=40, range=(x_points2.min(), x_points2.max()))
 
-# Create an array of points to evaluate the PDF
-x_eval = 0.5 * (bins[1:] + bins[:-1])
-x_eval2 = 0.5 * (bins2[1:] + bins2[:-1])
+    # Encode and decode our test set
+    encoded_data1 = encoder.predict(data1)
+    encoded_data2 = encoder.predict(data2)
+
+    decoded_output = decoder.predict(encoded_data1)
+    #decoded_output = autoencoder.predict(data1)
+    # Scale back to the original size
+    t_data1 = decoded_output * (np.max(data1, axis=0) - np.min(data1, axis=0)) + np.min(data1, axis=0)
+
+    index = 0
+    output_dir = "AE_results/n_" + str(encoding_dim) + "_units"
+    os.makedirs(output_dir, exist_ok=True)
+    name = "Original (top) and Reconstructed (Bottom) data"
+    for j in range(5):
+        for k in range(j + 1, 5):
+            print("Generating plot " + str(index))
+
+            # Create subplots for visualizing clusters
+            fig, axes = plt.subplots(2, 1, figsize=(15, 8))
+            plt.subplots_adjust(hspace=0.5)
+
+            # Scatter plot of the data points with labels
+            axes[0].scatter(data1[:, j], data1[:, k], marker = '*', s=10)
+            axes[0].set_title(f"\nOriginal")
+
+            axes[1].scatter(t_data1[:, j], t_data1[:, k], s=10)
+            axes[1].set_title(f"\nReconstructed")
+            # Set the limits of axes[1] to match axes[0]
+            axes[1].set_xlim(axes[0].get_xlim())
+            axes[1].set_ylim(axes[0].get_ylim())
+
+            # Save the figure as an image
+            projection_name = f"projection_{j + 1}_vs_{k + 1}"
+            filename = f"{output_dir}/{projection_name}.png"
+            plt.tight_layout()
+            plt.xticks()  # Set x-axis ticks to match the n_components
+            plt.yticks()  # Set y-axis ticks as needed
+            plt.savefig(filename, bbox_inches='tight')
+            # Show plots
+            # plt.show()
+            plt.close()
+
+            index += 1
+
+    # Create an XY graph
+    plt.figure(figsize=(10, 6))
+
+    # Generate points along the X-axis for visualization
+    x_points = np.linspace(np.min(encoded_data1), np.max(encoded_data1), 500)
+
+    # Generate points along the X-axis for visualization
+    x_points2 = np.linspace(np.min(encoded_data2), np.max(encoded_data2), 500)
 
 
-# Compute the PDF (probability density function) using KDE
-pdf = np.zeros(len(x_eval))
-for i, x in enumerate(x_eval):
-    kernel = norm(x, 0.05)  # Adjust the bandwidth as needed
-    pdf += hist[i] * kernel.pdf(x_eval)
+    # Compute the histogram of the X points
+    hist, bins = np.histogram(encoded_data1, bins=40, range=(x_points.min(), x_points.max()))
+    hist2, bins2 = np.histogram(encoded_data2, bins=40, range=(x_points2.min(), x_points2.max()))
 
-pdf2 = np.zeros(len(x_eval2))
-for i, x in enumerate(x_eval2):
-    kernel = norm(x, 0.05)  # Adjust the bandwidth as needed
-    pdf2 += hist[i] * kernel.pdf(x_eval)
+    # Create an array of points to evaluate the PDF
+    x_eval = 0.5 * (bins[1:] + bins[:-1])
+    x_eval2 = 0.5 * (bins2[1:] + bins2[:-1])
 
 
-# Normalize the PDFs
-pdf /= pdf.sum()
-pdf2 /= pdf2.sum()
+    # Compute the PDF (probability density function) using KDE
+    pdf = np.zeros(len(x_eval))
+    for i, x in enumerate(x_eval):
+        kernel = norm(x, 0.05)  # Adjust the bandwidth as needed
+        pdf += hist[i] * kernel.pdf(x_eval)
 
-# Plot the histogram
-plt.hist(encoded_data1, bins=100, range=(x_points.min(), x_points.max()), density=True, alpha=0.6, color='r', label='Encoded Data')
+    pdf2 = np.zeros(len(x_eval2))
+    for i, x in enumerate(x_eval2):
+        kernel = norm(x, 0.05)  # Adjust the bandwidth as needed
+        pdf2 += hist[i] * kernel.pdf(x_eval)
 
-# Plot the interpolating line
-fact = 20
-plt.plot(x_eval, fact*pdf, 'r-', lw=2, label='Simulation Data')
-plt.plot(x_eval2, fact*pdf2, 'b-', lw=2, label='Real Data')
 
-# Display the encoded_data1 values along the Y = -1 axis
-plt.scatter(encoded_data1, -np.ones_like(encoded_data1), s=5, color='red', label='Simulated Data', alpha=0.5)
-plt.scatter(encoded_data2, -1.5*np.ones_like(encoded_data1), s=5, color='blue', label='Real Data', alpha=0.5)
+    # Normalize the PDFs
+    pdf /= pdf.sum()
+    pdf2 /= pdf2.sum()
 
-# Set labels and titles
-plt.xlabel('Encoded Data')
-plt.ylabel('Frequency')
-plt.title('Histogram of Encoded Data')
-plt.legend(loc='upper right')
+    # Plot the histogram
+    plt.hist(encoded_data1, bins=100, range=(x_points.min(), x_points.max()), density=True, alpha=0.6, color='r', label='Encoded Data')
 
-# Save the histogram plot as an image
-plt.savefig(f"{output_dir}/histogram.png", bbox_inches='tight')
+    # Plot the interpolating line
+    fact = 20
+    plt.plot(x_eval, fact*pdf, 'r-', lw=2, label='Simulation Data')
+    plt.plot(x_eval2, fact*pdf2, 'b-', lw=2, label='Real Data')
 
-# Show the histogram
-plt.show()
+    # Display the encoded_data1 values along the Y = -1 axis
+    plt.scatter(encoded_data1, -np.ones_like(encoded_data1), s=5, color='red', label='Simulated Data', alpha=0.5)
+    plt.scatter(encoded_data2, -1.5*np.ones_like(encoded_data1), s=5, color='blue', label='Real Data', alpha=0.5)
+
+    # Set labels and titles
+    plt.xlabel('Encoded Data')
+    plt.ylabel('Frequency')
+    plt.title('Histogram of Encoded Data')
+    plt.legend(loc='upper right')
+
+    # Save the histogram plot as an image
+    plt.savefig(f"{output_dir}/histogram.png", bbox_inches='tight')
+
+    # Show the histogram
+    plt.show()
