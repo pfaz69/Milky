@@ -5,7 +5,7 @@ This Python file contains code to calculate a data interpolator.
 
 Author: Paolo Fazzini
 Date: 2023-10-24
-
+Doc: on splines, https://docs.scipy.org/doc/scipy/tutorial/interpolate/smoothing_splines.html
 This code is released under the MIT license.
 """
 
@@ -65,6 +65,7 @@ os.makedirs(output_dir, exist_ok=True)
 
 tck, u = interpolate.splprep(data1.T, s=300)
 spline_points = interpolate.splev(tck[0], tck)
+# Comment out the following two line to have a poly-line
 u_fine = np.linspace(0, 1, 200)
 spline_points = interpolate.splev(u_fine, tck)
 index = 0
