@@ -1,0 +1,39 @@
+# This file enables automatic citation metadata (GitHub, Zenodo).
+# After the first Zenodo release, replace ZENODO_PLACEHOLDER with the DOI Zenodo assigns.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "pal5-stream-ml-analysis: Palomar 5 stellar stream analysis with GMM and autoencoders"
+version: 1.0.0
+date-released: 2026-12-02
+license: GPL-3.0-or-later
+abstract: >-
+  Research software for studying Palomar 5 (Pal5) star-cluster and stream data in five
+  astronomical coordinates. The workflow compares unsupervised structure discovery with
+  Gaussian mixture models in native 5D space against simulation-trained neural
+  autoencoders that map observations to a one-dimensional latent coordinate, then
+  visualizes whether cluster-like structure persists after compression and uses ordered
+  spline interpolation to summarize stream geometry in higher dimensions.
+authors:
+  - family-names: Fazzini
+    given-names: Paolo
+repository-code: "https://github.com/pfaz69/pal5-stream-ml-analysis"
+url: "https://github.com/pfaz69/pal5-stream-ml-analysis"
+keywords:
+  - Palomar 5
+  - stellar streams
+  - star clusters
+  - Gaussian mixture model
+  - autoencoder
+  - dimensionality reduction
+  - astrophysics
+preferred-citation:
+  type: software
+  title: "pal5-stream-ml-analysis: Palomar 5 stellar stream analysis with GMM and autoencoders"
+  authors:
+    - family-names: Fazzini
+      given-names: Paolo
+  version: 1.0.0
+  year: 2026
+  license: GPL-3.0-or-later
+  doi: 10.5281/zenodo.ZENODO_PLACEHOLDER

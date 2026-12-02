@@ -1,0 +1,10 @@
+# Pinned loosely for reproducibility; adjust TensorFlow/Keras to your platform.
+numpy>=1.23
+pandas>=1.5
+matplotlib>=3.6
+seaborn>=0.12
+scikit-learn>=1.2
+h5py>=3.8
+scipy>=1.10
+tensorflow>=2.12
+keras>=2.12
