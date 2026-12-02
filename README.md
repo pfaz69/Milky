@@ -117,7 +117,7 @@ Training uses 2500 epochs by default; reduce for smoke tests.
 
 Please cite the **Zenodo record** once created (not only the GitHub URL).
 
-**BibTeX (after DOI is assigned — replace `XXXXXXX`):**
+**BibTeX:**
 
 ```bibtex
 @software{fazzini_2026_pal5,
@@ -125,14 +125,14 @@ Please cite the **Zenodo record** once created (not only the GitHub URL).
   title     = {{pal5-stream-ml-analysis}: Palomar 5 stellar stream analysis with GMM and autoencoders},
   year      = {2026},
   version   = {1.0.0},
-  doi       = {10.5281/zenodo.XXXXXXX},
+  doi       = {10.5281/zenodo.24753674},
   url       = {https://github.com/pfaz69/pal5-stream-ml-analysis}
 }
 ```
 
 Metadata for GitHub and reference managers: [CITATION.cff](CITATION.cff).
 
-**Zenodo setup (first DOI):** follow [docs/ZENODO.md](docs/ZENODO.md) — enable GitHub integration, publish release `v1.0.0`, then replace `ZENODO_PLACEHOLDER` in `CITATION.cff`.
+**Zenodo:** [10.5281/zenodo.24753674](https://doi.org/10.5281/zenodo.24753674) (release `v1.0.0`). See [docs/ZENODO.md](docs/ZENODO.md) for future releases.
 
 ---
 

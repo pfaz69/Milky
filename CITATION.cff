@@ -1,5 +1,5 @@
 # This file enables automatic citation metadata (GitHub, Zenodo).
-# After the first Zenodo release, replace ZENODO_PLACEHOLDER with the DOI Zenodo assigns.
+# DOI from Zenodo GitHub release v1.0.0 (2026-12-02).
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
@@ -36,4 +36,4 @@ preferred-citation:
   version: 1.0.0
   year: 2026
   license: GPL-3.0-or-later
-  doi: 10.5281/zenodo.ZENODO_PLACEHOLDER
+  doi: 10.5281/zenodo.24753674
