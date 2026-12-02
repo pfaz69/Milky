@@ -1,0 +1,32 @@
+{
+  "title": "pal5-stream-ml-analysis: Palomar 5 stellar stream analysis with GMM and autoencoders",
+  "description": "Python research software for Palomar 5 (Pal5) data: 5D Gaussian mixture models, simulation-trained Keras autoencoders (5D to 1D latent space), validation of cluster structure after compression, and spline-based visualization of ordered stellar stream geometry. Includes HDF5 sample data and plotting/GUI utilities.",
+  "creators": [
+    {
+      "name": "Fazzini, Paolo",
+      "affiliation": "Consiglio Nazionale delle Ricerche (CNR)",
+      "orcid": ""
+    }
+  ],
+  "keywords": [
+    "Palomar 5",
+    "stellar streams",
+    "star clusters",
+    "Gaussian mixture model",
+    "autoencoder",
+    "dimensionality reduction",
+    "machine learning",
+    "astrophysics"
+  ],
+  "license": "GPL-3.0-or-later",
+  "upload_type": "software",
+  "access_right": "open",
+  "communities": [],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/pfaz69/pal5-stream-ml-analysis",
+      "scheme": "url"
+    }
+  ]
+}

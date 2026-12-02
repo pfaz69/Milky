@@ -114,7 +114,7 @@ autoencoder.compile(optimizer='adam', loss='binary_crossentropy')
 
 # Fit to train set
 hist_auto = autoencoder.fit(data1_, data1_,
-                epochs=2500,
+                epochs=25,
                 batch_size=256,
                 shuffle=True
                 )
@@ -183,6 +183,13 @@ tck, u = interpolate.splprep(data1.T, s=300)
 u_fine = np.linspace(0, 1, 25) #<--- the last parameter sets the number of splines
 spline_points = interpolate.splev(u_fine, tck)
 
+# Save and read it back
+'''
+spline_points_np = np.array(spline_points)
+np.save('spline_points.npy', spline_points_np)
+loaded_spline_points = np.load('spline_points.npy', allow_pickle=True)
+loaded_spline_points_list = [np.array(x) for x in loaded_spline_points]
+'''
 # Interpolate with decoded with spline 
 tck, u = interpolate.splprep(t_data1.T, s=300)
 #spline_points = interpolate.splev(tck[0], tck)
