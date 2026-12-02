@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# macOS archives
+__MACOSX/
+.DS_Store
+._*
+
+# Run outputs (regenerable)
+AE_results/
+out_visualize_segments/
+out_visualize_segments_streams/
+*.png
+!docs/**/*.png
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large local-only data (add paths as needed)
+# PII/Pal5_err.h5
+
+# IDE
+.idea/
+.vscode/
