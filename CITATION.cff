@@ -1,5 +1,5 @@
 # This file enables automatic citation metadata (GitHub, Zenodo).
-# After the first Zenodo release, replace ZENODO_PLACEHOLDER with the DOI Zenodo assigns.
+# DOI: Zenodo release v1.0.0 (2026-12-02).
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
@@ -17,6 +17,8 @@ abstract: >-
 authors:
   - family-names: Fazzini
     given-names: Paolo
+    orcid: "https://orcid.org/0000-0003-3290-2618"
+    affiliation: "Consiglio Nazionale delle Ricerche (CNR), Istituto di Ingegneria del Mare (CNR-INM), Roma, Italy"
 repository-code: "https://github.com/pfaz69/pal5-stream-ml-analysis"
 url: "https://github.com/pfaz69/pal5-stream-ml-analysis"
 keywords:
@@ -36,4 +38,4 @@ preferred-citation:
   version: 1.0.0
   year: 2026
   license: GPL-3.0-or-later
-  doi: 10.5281/zenodo.ZENODO_PLACEHOLDER
+  doi: 10.5281/zenodo.24753674
